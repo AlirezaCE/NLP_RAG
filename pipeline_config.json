@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "text_encoder": {
+    "model_name": "intfloat/multilingual-e5-large",
+    "max_length": 128,
+    "batch_size": 32,
+    "normalize": true,
+    "prefix": "query: "
+  },
+  "image_encoder": {
+    "model_name": "openai/clip-vit-base-patch32",
+    "image_size": [224, 224],
+    "batch_size": 16,
+    "normalize": true,
+    "download_timeout": 10,
+    "max_concurrent_downloads": 20
+  },
+  "vector_store": {
+    "store_type": "qdrant",
+    "collection_name": "products_v1",
+    "path": "./vector_db",
+    "text_vector_size": 1024,
+    "image_vector_size": 512
+  },
+  "num_workers": 8
+}

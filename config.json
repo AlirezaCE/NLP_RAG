@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "seed": 42,
+  "paths": {
+    "embeddings": "./embeddings",
+    "cleaned_data": "./cleaned_data",
+    "vector_db": "./vector_db"
+  },
+  "models": {
+    "text": {
+      "default": "e5_large_v1",
+      "versions": ["e5_large_v1", "parsbert_v1", "minilm_v1"],
+      "configs": {
+        "e5_large_v1": {
+          "model_name": "intfloat/multilingual-e5-large",
+          "max_length": 128,
+          "batch_size": 32,
+          "normalize": true,
+          "prefix": "query: "
+        },
+        "parsbert_v1": {
+          "model_name": "HooshvareLab/bert-fa-base-uncased",
+          "max_length": 128,
+          "batch_size": 32,
+          "normalize": true,
+          "prefix": ""
+        },
+        "minilm_v1": {
+          "model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "max_length": 128,
+          "batch_size": 32,
+          "normalize": true,
+          "prefix": ""
+        }
+      }
+    },
+    "image": {
+      "model_name": "openai/clip-vit-base-patch32",
+      "image_size": [224, 224],
+      "batch_size": 16,
+      "normalize": true,
+      "download_timeout": 30,
+      "max_concurrent_downloads": 50
+    }
+  },
+  "evaluation": {
+    "test_queries": [
+      {
+        "text": "جاروبرقی",
+        "image_url": "https://image.torob.com/base/images/0X/UY/0XUYA4Prrjoe1LPc.jpg_/560x560.avif"
+      },
+      {
+        "text": "جارو برقی پاکشومما",
+        "image_url": "https://image.torob.com/base/images/0X/UY/0XUYA4Prrjoe1LPc.jpg_/560x560.avif"
+      },
+      {
+        "text": "خرد کن",
+        "image_url": "https://image.torob.com/base/images/-t/vs/-tvsk15A2q9p-ikz.webp_/560x560.avif"
+      }
+    ],
+    "k_values": [1, 5, 10, 20],
+    "text_weight": 0.5,
+    "similarity_threshold": 0.3,
+    "top_n_ground_truth": 30
+  },
+  "processing": {
+    "num_workers": 8,
+    "device_priority": ["mps", "cuda", "cpu"]
+  }
+}
